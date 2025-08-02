@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>薛莉，我爱你！</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            font-family: "微软雅黑", "Arial", sans-serif;
+            background-color: #000;
+            position: relative;
+            background-image: url('C:\Users\zxcvd\Desktop\hello_vue3\wx_camera_1748063415679.jpg'); /* 这里替换为你的图片路径 */
+            background-size: cover;      /* 图片铺满整个背景 */
+            background-position: center; /* 图片居中 */
+            background-repeat: no-repeat;/* 不重复平铺 */
+        }
+        /* 爱心样式 */
+        .heart {
+            --size: 20px;
+            position: absolute;
+            width: var(--size);
+            height: var(--size);
+            opacity: 0;
+            animation: fall 15s linear infinite;
+        }
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: calc(var(--size) * 0.8);
+            height: calc(var(--size) * 1.2);
+            border-radius: 50%;
+            background-color: #ff79f9;
+        }
+        .heart::before {
+            left: calc(var(--size) * 0.1);
+            transform: rotate(-45deg);
+            transform-origin: right bottom;
+        }
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: left bottom;
+        }
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+            }
+            70% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* 文字容器居中 */
+        .text-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+            width: 100vw;
+        }
+        /* 诗句样式 */
+        .love-text {
+            font-size: 2.2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            line-height: 2.5;
+            background: linear-gradient(to right, #ffb6c1, #ff69b4, #ffb6c1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(255, 182, 193, 0.5);
+            animation: heartbeat 1.2s infinite;
+            position: relative;
+            display: inline-block;
+        }
+        /* 发光效果 */
+        .love-text::after {
+            content: "";
+        }
+        /* 心跳动画 */
+        @keyframes heartbeat {
+            0% {
+                transform: scale(1);
+                text-shadow: 0 0 10px #ffb6c1;
+            }
+            30% {
+                transform: scale(1.05);
+                text-shadow: 0 0 20px #ff69b4;
+            }
+            60% {
+                transform: scale(1);
+                text-shadow: 0 0 10px #ffb6c1;
+            }
+            80% {
+                transform: scale(1.03);
+                text-shadow: 0 0 15px #ff69b4;
+            }
+            100% {
+                transform: scale(1);
+                text-shadow: 0 0 10px #ffb6c1;
+            }
+        }
+        /* 警告与强调推荐字体样式 */
+        .warn {
+            color: #e74c3c;
+            font-weight: bold;
+            font-family: "微软雅黑", "Arial", sans-serif;
+            letter-spacing: 1px;
+        }
+        .em {
+            color: #ff69b4;
+            font-weight: bold;
+            font-style: italic;
+            font-family: "微软雅黑", "Arial", sans-serif;
+        }
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .love-text {
+                font-size: 1.5rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .love-text {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 爱心背景容器 -->
+    <div id="hearts-container"></div>
+    <!-- 文字区域 -->
+    <div class="text-container">
+        <h1 class="love-text" id="poem"></h1>
+    </div>
+    <script>
+        // 爱心动画
+        function addHearts() {
+            const container = document.getElementById('hearts-container');
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            container.innerHTML = '';
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.style.left = Math.random() * width + 'px';
+                heart.style.animationDelay = (Math.random() * 10) + 's';
+                heart.style.opacity = Math.random() * 0.7 + 0.3;
+                heart.style.setProperty('--size', (Math.random() * 20 + 20) + 'px');
+                container.appendChild(heart);
+            }
+        }
+        function handleResize() {
+            addHearts();
+        }
+
+        // 诗句内容（藏头：薛莉我爱你）
+        const poemLines = [
+            "薛水盈盈映月明，",
+            "莉花轻舞醉春风。",
+            "我心只为伊人动，",
+            "爱在心头只为你。"
+        ];
+        const poemElement = document.getElementById('poem');
+        let line = 0;
+        let char = 0;
+        function showPoem() {
+            if (line >= poemLines.length) {
+                poemElement.innerHTML = poemLines.join('<br>');
+                return;
+            }
+            if (char <= poemLines[line].length) {
+                poemElement.innerHTML =
+                    poemLines.slice(0, line).join('<br>') +
+                    (line > 0 ? '<br>' : '') +
+                    poemLines[line].slice(0, char) +
+                    '<span class="cursor">|</span>';
+                char++;
+                setTimeout(showPoem, 120);
+            } else {
+                char = 0;
+                line++;
+                setTimeout(showPoem, 500);
+            }
+        }
+        // 光标闪烁样式
+        const style = document.createElement('style');
+        style.innerHTML = `
+            .cursor {
+                display: inline-block;
+                width: 1ch;
+                animation: blink 1s steps(1) infinite;
+            }
+            @keyframes blink {
+                0%, 50% { opacity: 1; }
+                51%, 100% { opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            showPoem();
+            addHearts();
+            window.addEventListener('resize', handleResize);
+        });
+</script>
+</body>
+</html>
